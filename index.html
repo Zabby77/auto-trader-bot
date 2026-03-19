@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTraderBot - Mobile</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { background:#0d1117; color:#fff; font-family: 'Orbitron', sans-serif; margin:0; padding:0; }
+  
+  .hero-section { text-align:center; padding:40px 15px; }
+  .hero-title { font-size:36px; background: linear-gradient(90deg,#22c55e,#3b82f6,#facc15); -webkit-background-clip: text; color:transparent; margin-bottom:10px; }
+  .hero-sub { font-size:16px; color:#cbd5e1; margin-bottom:20px; }
+
+  .tickers { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+  .ticker { background: rgba(255,255,255,0.1); padding:10px; border-radius:10px; font-size:14px; }
+
+  .cta-btn { padding:14px 30px; font-size:18px; font-weight:bold; border-radius:12px; background: linear-gradient(90deg,#22c55e,#16a34a); color:#000; cursor:pointer; margin-top:15px; box-shadow:0 0 15px rgba(34,197,94,0.4); transition:0.3s ease; }
+  .cta-btn:hover { transform: scale(1.05); }
+
+  .features { display:flex; flex-direction:column; gap:15px; margin-top:30px; padding:0 10px; }
+  .feature-card { background:#111827; padding:15px; border-radius:12px; text-align:center; font-size:14px; box-shadow:0 6px 15px rgba(0,0,0,0.4); }
+  .feature-card h4 { color:#22c55e; margin-bottom:5px; }
+
+  .footer { margin-top:40px; text-align:center; font-size:12px; color:#94a3b8; }
+
+</style>
+</head>
+
+<body>
+
+<div class="hero-section">
+  <h1 class="hero-title">AutoTraderBot</h1>
+  <p class="hero-sub">Smarter AI‑Driven On‑Chain Trading & Strategy Execution</p>
+
+  <div class="tickers">
+    <div class="ticker" id="btcTicker">BTC: Loading...</div>
+    <div class="ticker" id="ethTicker">ETH: Loading...</div>
+    <div class="ticker" id="solTicker">SOL: Loading...</div>
+  </div>
+
+  <button onclick="enterApp()" class="cta-btn">🚀 Launch App</button>
+</div>
+
+<div class="features container">
+  <div class="feature-card">
+    <h4>AI Trading</h4>
+    <p>Automated decisions live</p>
+  </div>
+  <div class="feature-card">
+    <h4>On‑Chain Integration</h4>
+    <p>Connect wallets & trade</p>
+  </div>
+  <div class="feature-card">
+    <h4>Fast Insights</h4>
+    <p>Live price & signals</p>
+  </div>
+</div>
+
+<div class="footer">
+  Built by <span>Zabrang</span>
+</div>
+
+<script>
+async function fetchTickers() {
+  try {
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd");
+    const data = await res.json();
+    document.getElementById("btcTicker").innerText = `BTC: $${data.bitcoin.usd.toLocaleString()}`;
+    document.getElementById("ethTicker").innerText = `ETH: $${data.ethereum.usd.toLocaleString()}`;
+    document.getElementById("solTicker").innerText = `SOL: $${data.solana.usd.toLocaleString()}`;
+  } catch (err) { console.error("Ticker error", err); }
+}
+fetchTickers();
+setInterval(fetchTickers, 5000);
+
+function enterApp() { window.location.href="App.html"; }
+</script>
+
+</body>
+</html>
